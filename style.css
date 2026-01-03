@@ -1,86 +1,135 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page background */
 body {
-    background: #0f172a;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+
+  /* Background image (optional) */
+  background-image: url("pexels-polina-kovaleva-5717479.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Todo container (BIGGER & ELEGANT) */
+.todo-container {
+  background: rgba(30, 41, 59, 0.95);
+  padding: 35px;
+  border-radius: 18px;
+  width: 520px;          /* ⬅ increased size */
+  max-width: 95%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* Input section */
+.input-section {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Inputs & select */
+input,
+select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  flex: 1;
+  outline: none;
+  font-size: 15px;
+}
+
+#taskInput {
+  flex-basis: 100%;
+}
+
+/* Add button */
+button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  flex-basis: 100%;
+  font-size: 15px;
+  font-weight: bold;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Task list */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+li {
+  background: #334155;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Task info */
+.task-info {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Completed task */
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Action buttons */
+.task-actions button {
+  margin-left: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #22c55e;
+  font-size: 14px;
+}
+
+.task-actions .delete {
+  background: #ef4444;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
-  
-  .todo-container {
-    background: #1e293b;
-    padding: 25px;
-    border-radius: 12px;
-    width: 420px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  h1 {
-    text-align: center;
-    margin-bottom: 15px;
-  }
-  
-  .input-section {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-  }
-  
-  input, select {
-    padding: 8px;
-    border-radius: 6px;
-    border: none;
-    flex: 1;
-  }
-  
-  #taskInput {
-    flex-basis: 100%;
-  }
-  
-  button {
-    padding: 8px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    background: #38bdf8;
-    flex-basis: 100%;
-  }
-  
-  button:hover {
-    opacity: 0.85;
-  }
-  
-  ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  li {
-    background: #334155;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .task-info {
-    flex: 1;
-  }
-  
-  .completed {
-    text-decoration: line-through;
-    opacity: 0.6;
-  }
-  
-  .task-actions button {
-    margin-left: 5px;
-    background: #22c55e;
-  }
-  
-  .task-actions .delete {
-    background: #ef4444;
-  }
-  
+}
